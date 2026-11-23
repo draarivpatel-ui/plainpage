@@ -563,6 +563,185 @@ textarea:focus-visible {
   margin: var(--space-4) 0 0;
 }
 
+/* ---------- calibration lab ---------- */
+
+.lab-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-4) var(--space-5);
+  margin: 0 0 var(--space-6);
+}
+
+.lab-field { min-width: 12rem; }
+
+.lab-select {
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: var(--paper-sheet);
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  padding: 0.5rem 0.7rem;
+  width: 100%;
+  cursor: pointer;
+}
+
+.lab-table-wrap { overflow-x: auto; margin: 0 0 var(--space-3); }
+
+.lab-compare {
+  border-collapse: collapse;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  min-width: 100%;
+}
+
+.lab-compare caption {
+  text-align: left;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  padding-bottom: var(--space-2);
+  caption-side: top;
+}
+
+.lab-compare th {
+  text-align: left;
+  font-weight: 600;
+  border-bottom: 1.5px solid var(--ink);
+  padding: var(--space-2) var(--space-3) var(--space-2) 0;
+  white-space: nowrap;
+}
+
+.lab-compare td {
+  border-bottom: 1px solid var(--line-soft);
+  padding: var(--space-2) var(--space-3) var(--space-2) 0;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.lab-compare .num { text-align: right; }
+.lab-compare th.num { text-align: right; }
+
+.lab-compare .doc-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.lab-compare .focus-row td { background: var(--copper-wash); }
+
+.lab-compare td.good { color: #3d6b35; font-weight: 600; }
+.lab-compare td.bad { color: var(--copper-deep); font-weight: 600; }
+
+.lab-load-row { font-size: 0.78rem; padding: 0.25rem 0.6rem; }
+
+.lab-chart svg, .lab-strip svg { display: block; width: 100%; height: auto; }
+
+.lab-svg-note {
+  font-family: var(--font-ui);
+  font-size: 10px;
+  fill: var(--ink-soft);
+}
+
+.lab-svg-val {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 600;
+  fill: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.lab-svg-after { fill: var(--copper-deep); }
+
+.lab-svg-name {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  fill: var(--ink);
+}
+
+.lab-band-region { fill: var(--copper); fill-opacity: 0.08; }
+.lab-band-line { stroke: var(--copper-deep); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.lab-grid { stroke: var(--line-soft); stroke-width: 1; }
+.lab-bar-before { fill: var(--ink-soft); }
+.lab-bar-after { fill: var(--copper); }
+
+.lab-strip-bar { fill: var(--ink-soft); }
+.lab-strip-bar.lever { fill: var(--copper); }
+.lab-strip-bar:focus { outline: none; stroke: var(--copper-deep); stroke-width: 2.5; }
+.lab-strip-bar:hover { fill: var(--copper-deep); }
+
+.lab-levers { list-style: none; margin: 0; padding: 0; }
+
+.lab-lever {
+  border-top: 1px solid var(--line);
+  padding: var(--space-3) 0;
+}
+
+.lever-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  align-items: baseline;
+  margin: 0 0 var(--space-1);
+}
+
+.lever-idx {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.lever-drop {
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--copper-deep);
+}
+
+.lever-text { font-size: 0.95rem; margin: 0; overflow-wrap: anywhere; }
+
+.lever-meta {
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  margin: var(--space-1) 0 0;
+}
+
+.lab-digest {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+  margin: 0 0 var(--space-4);
+}
+
+.lab-export-bar { margin-bottom: var(--space-4); }
+
+#lab-verify-text { min-height: 5rem; font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5; }
+
+.lab-status-ok {
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  color: #3d6b35;
+  font-weight: 600;
+}
+
+.lab-status-bad {
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  color: var(--copper-deep);
+  font-weight: 600;
+}
+
+.lab-selftest { list-style: none; margin: var(--space-3) 0 0; padding: 0; font-family: var(--font-ui); font-size: 0.85rem; }
+
+.lab-selftest li { padding: 0.15rem 0; }
+
+.lab-selftest .st-pass::before { content: 'pass · '; color: #3d6b35; font-weight: 700; }
+.lab-selftest .st-fail::before { content: 'FAIL · '; color: var(--copper-deep); font-weight: 700; }
+
 /* ---------- colophon ---------- */
 
 .colophon {

@@ -45,6 +45,7 @@
         <button type="button" class="tab" id="tab-jargon" role="tab" aria-selected="false" aria-controls="panel-jargon" tabindex="-1">Jargon Radar</button>
         <button type="button" class="tab" id="tab-bench" role="tab" aria-selected="false" aria-controls="panel-bench" tabindex="-1">Rewrite Bench</button>
         <button type="button" class="tab" id="tab-dial" role="tab" aria-selected="false" aria-controls="panel-dial" tabindex="-1">Audience Dial</button>
+        <button type="button" class="tab" id="tab-lab" role="tab" aria-selected="false" aria-controls="panel-lab" tabindex="-1">Calibration Lab</button>
       </div>
     </div>
 
@@ -198,6 +199,72 @@
       <p class="dial-overall" id="dial-overall" role="status"></p>
     </section>
 
+    <!-- ================= Panel 5, Calibration Lab ================= -->
+    <section class="panel" id="panel-lab" role="tabpanel" aria-labelledby="tab-lab" tabindex="0" hidden>
+      <h2 class="panel-title">Calibration Lab</h2>
+
+      <div class="lab-controls">
+        <div class="lab-field">
+          <label class="input-label" for="lab-doc">Document in focus</label>
+          <select id="lab-doc" class="lab-select"></select>
+        </div>
+        <div class="lab-field">
+          <label class="input-label" for="lab-band">Target band</label>
+          <select id="lab-band" class="lab-select"></select>
+        </div>
+        <button type="button" class="btn" id="lab-load">Load into Editor</button>
+      </div>
+
+      <section class="sub" aria-labelledby="lab-compare-title">
+        <h3 class="sub-title" id="lab-compare-title">Before and After, Five Documents Plus Yours</h3>
+        <div class="lab-table-wrap"><table class="lab-compare" id="lab-compare"></table></div>
+        <p class="stage-count" id="lab-compare-note"></p>
+      </section>
+
+      <section class="sub" aria-labelledby="lab-chart-title">
+        <h3 class="sub-title" id="lab-chart-title">Grade Deltas, Formula by Formula</h3>
+        <div class="lab-chart" id="lab-chart"></div>
+      </section>
+
+      <section class="sub" aria-labelledby="lab-strip-title">
+        <h3 class="sub-title" id="lab-strip-title">Sentence Complexity Strip</h3>
+        <div class="lab-strip" id="lab-strip"></div>
+        <p class="stage-count" id="lab-strip-readout" aria-live="polite">Focus a bar to read its sentence.</p>
+      </section>
+
+      <section class="sub" aria-labelledby="lab-levers-title">
+        <h3 class="sub-title" id="lab-levers-title">Biggest Rewrite Levers</h3>
+        <ol class="lab-levers" id="lab-levers"></ol>
+      </section>
+
+      <section class="sub" aria-labelledby="lab-audit-title">
+        <h3 class="sub-title" id="lab-audit-title">Audited Export</h3>
+        <p class="sub-note">One SHA-256 digest stamps this comparison: the same fingerprint shows here, inside the JSON, in the CSV provenance header, and in the Markdown footer. It detects edits; it does not prove authorship.</p>
+        <p class="lab-digest" id="lab-digest">sha256, waiting for the first run</p>
+        <div class="stage-samples lab-export-bar">
+          <button type="button" class="btn" id="lab-export-json">Export JSON</button>
+          <button type="button" class="btn" id="lab-export-csv">Export CSV</button>
+          <button type="button" class="btn" id="lab-export-md">Export Markdown</button>
+          <button type="button" class="btn" id="lab-copy-link">Copy Bookmark Link</button>
+          <button type="button" class="btn btn-quiet" id="lab-verify-btn">Verify</button>
+          <button type="button" class="btn btn-quiet" id="lab-tamper-btn">Tamper Demo</button>
+        </div>
+        <label class="input-label" for="lab-verify-text">An export lands here for verification; paste any brief to check it</label>
+        <textarea id="lab-verify-text" rows="4" spellcheck="false"></textarea>
+        <p class="stage-count" id="lab-verify-out" role="status"></p>
+        <p class="stage-count" id="lab-hash-out" hidden></p>
+      </section>
+
+      <section class="sub" aria-labelledby="lab-selftest-title">
+        <h3 class="sub-title" id="lab-selftest-title">In Page Self Tests</h3>
+        <div class="stage-samples">
+          <button type="button" class="btn" id="lab-selftest-btn">Run the Self Tests</button>
+        </div>
+        <p class="stage-count" id="lab-selftest-summary" role="status"></p>
+        <ol class="lab-selftest" id="lab-selftest-out"></ol>
+      </section>
+    </section>
+
   </main>
 
   <footer class="colophon">
@@ -213,7 +280,10 @@
   </noscript>
 
   <script src="js/data.js"></script>
+  <script src="js/sha256.js"></script>
   <script src="js/engine.js"></script>
+  <script src="js/lab.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/lab-ui.js"></script>
 </body>
 </html>

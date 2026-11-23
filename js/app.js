@@ -18,7 +18,8 @@
       'tab-report': $('panel-report'),
       'tab-jargon': $('panel-jargon'),
       'tab-bench': $('panel-bench'),
-      'tab-dial': $('panel-dial')
+      'tab-dial': $('panel-dial'),
+      'tab-lab': $('panel-lab')
     },
     re: $('report-re'),
     reBand: $('report-re-band'),
@@ -120,12 +121,19 @@
   });
 
   document.querySelector('.tabs').addEventListener('keydown', function (event) {
-    const last = els.tabs.length - 1;
+    // A tab hidden by a missing optional script is skipped, never selected.
+    const step = function (from, dir) {
+      for (let i = 1; i <= els.tabs.length; i++) {
+        const idx = (from + dir * i + els.tabs.length * i) % els.tabs.length;
+        if (!els.tabs[idx].hidden) return idx;
+      }
+      return from;
+    };
     let next = null;
-    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = activeTab === last ? 0 : activeTab + 1;
-    else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = activeTab === 0 ? last : activeTab - 1;
-    else if (event.key === 'Home') next = 0;
-    else if (event.key === 'End') next = last;
+    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = step(activeTab, 1);
+    else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = step(activeTab, -1);
+    else if (event.key === 'Home') next = step(-1, 1);
+    else if (event.key === 'End') next = step(els.tabs.length, -1);
     if (next !== null) {
       event.preventDefault();
       selectTab(next);
