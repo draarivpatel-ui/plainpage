@@ -141,3 +141,17 @@ test('bookmarklet tokenizer parity with the engine', () => {
   // Accented words stay whole.
   assert.equal(bookmarklet.analyzeSelection('The café was wooden.').words, 4);
 });
+
+test('skip link target can receive keyboard focus', () => {
+  const fs = require('node:fs');
+  const html = fs.readFileSync(__dirname + '/../index.html', 'utf8');
+  assert.match(html, /<main id="studio"[^>]*tabindex="-1"/);
+});
+
+test('canonicalJson cannot emit invalid JSON for undefined or non finite values', () => {
+  const lab = require('../js/lab.js');
+  assert.equal(lab.canonicalJson({ a: undefined, b: 1 }), '{"b":1}');
+  assert.equal(lab.canonicalJson([undefined]), '[null]');
+  assert.throws(() => lab.canonicalJson({ bad: NaN }), /non finite/i);
+  assert.throws(() => lab.canonicalJson([Infinity]), /non finite/i);
+});

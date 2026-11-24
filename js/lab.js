@@ -420,13 +420,20 @@
   // Deterministic canonical JSON: object keys sorted recursively, arrays
   // kept in order, no whitespace. The digest is computed over this.
   function canonicalJson(value) {
+    if (typeof value === 'number' && !isFinite(value)) {
+      throw new TypeError('non finite number cannot be canonicalized');
+    }
+    if (value === undefined || typeof value === 'function' || typeof value === 'symbol') return undefined;
     if (value === null || typeof value !== 'object') {
       return JSON.stringify(value);
     }
     if (Array.isArray(value)) {
-      return '[' + value.map(canonicalJson).join(',') + ']';
+      return '[' + value.map(function (v) {
+        const out = canonicalJson(v);
+        return out === undefined ? 'null' : out;
+      }).join(',') + ']';
     }
-    const keys = Object.keys(value).sort();
+    const keys = Object.keys(value).filter(function (k) { return canonicalJson(value[k]) !== undefined; }).sort();
     return '{' + keys.map(function (k) {
       return JSON.stringify(k) + ':' + canonicalJson(value[k]);
     }).join(',') + '}';
