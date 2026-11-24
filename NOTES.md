@@ -32,9 +32,9 @@ The published anchor used in the tests is the widely reproduced worked example "
 
 Run them with `npm test` or `node --test tests/`. Node 18 or newer, no install step.
 
-- 401 tests, all passing.
+- 403 tests, all passing.
 - Over 500 assert statements across the suite, covering each formula against published worked examples, the regressions file for abbreviation splitting, Unicode tokens, term boundaries and the passive detector, the bookmarklet parity group, and the lab files described below.
-- Total wall time is about 400 milliseconds on the development machine. No network, no timers beyond the run itself, nothing outside `tests/` and `js/` is touched.
+- The suite uses no network, no timers beyond the run itself, and touches nothing outside `tests/` and `js/`.
 
 Coverage by area. Each readability formula has its own test group, the syllable counter has 19 fixed words, jargon detection has seven groups covering counts, examples, case, boundaries, phrases, sorting, and clean text, and the transforms have groups for word swaps, phrase swaps, deletions with tidying, middle most splitting, untouched short text, no split point sentences, while clause hints, passive detection with and without agents, irregular participles, lookalike rejections, four diff shapes, and the dial verdicts at three bands. A determinism test confirms the same text always produces an identical report.
 
@@ -68,7 +68,7 @@ Copy the folder to a GitHub repository and enable GitHub Pages from the root, or
 1. Real formulas, visible arithmetic. Every score comes from the published Flesch, Flesch-Kincaid, Gunning Fog, SMOG, and Dale-Chall formulas, with the numbers plugged in printed under each result, so educators can check the math instead of trusting a black box.
 2. A rewrite bench that respects the author. Deterministic transforms only, splitting long sentences at fair conjunctions, swapping a conservative 44 entry dictionary, and flagging passive voice with hints instead of silently rewriting meaning, with a word level diff and rescored numbers so the change is always visible.
 3. Offline by design. One static page, zero dependencies, zero network calls, nothing leaves the browser, and a jargon list that each community edits and owns, saved in their own browser.
-4. Tested like a library, not a demo. 401 tests and over 500 assertions in node:test cover each formula against published worked examples, the syllable counter, jargon detection, every rewrite transform, the lab comparator and exports, and a headless Chromium audit that clicks through the real page.
+4. Tested like a library, not a demo. 403 tests and over 500 assertions in node:test cover each formula against published worked examples, the syllable counter, jargon detection, every rewrite transform, the lab comparator and exports, and a headless Chromium audit that clicks through the real page.
 5. The audience dial turns numbers into decisions. Pick the band you write for, grades 4 and 5 through college, and every formula converts to a grade with a pass or needs work verdict, ending the ritual of reading a score nobody knows how to act on.
 6. A calibration lab with an audited export. Benchmark the live text against five real public documents across all five formulas, see which sentences carry the grade, and export a JSON, CSV, or Markdown brief stamped with one SHA-256 digest that a reviewer can re-verify in the page.
 
