@@ -784,6 +784,28 @@ textarea:focus-visible {
   .settled { animation: none; }
 }
 
+/* ---------- print ---------- */
+
+@media print {
+  body { background: #fff; color: #000; }
+  .skip-link,
+  .stage,
+  .tabs-wrap,
+  .lab-controls,
+  .lab-export-bar,
+  button,
+  textarea,
+  select,
+  #lab-selftest-btn { display: none !important; }
+  .masthead, .studio, .colophon { padding-left: 0; padding-right: 0; }
+  .masthead { border-bottom-color: #777; }
+  .panel, .hero-score, .grade-card, .sub { border-color: #777; box-shadow: none; }
+  .panel[hidden] { display: none !important; }
+  .lab-table-wrap { overflow-x: visible; }
+  .lab-compare { font-size: 9pt; }
+  a { color: inherit; text-decoration: none; }
+}
+
 /* ---------- small screens ---------- */
 
 @media (max-width: 480px) {

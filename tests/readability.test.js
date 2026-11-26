@@ -54,6 +54,19 @@ test('syllable counter agrees with dictionary hyphenation on fixed words', () =>
   }
 });
 
+test('numeric tokens never score as zero-syllable words', () => {
+  assert.equal(PP.syllables('911'), 1);
+  assert.equal(PP.syllables('2026'), 1);
+  const numericOnly = PP.report('911');
+  assert.equal(numericOnly.stats.syllables, 1);
+  assert.equal(numericOnly.stats.asw, 1);
+  const mixed = PP.report('Call 911 now.');
+  assert.equal(mixed.stats.syllables, 3);
+  assert.equal(mixed.stats.asw, 1);
+  assert.ok(Number.isFinite(mixed.flesch));
+  assert.ok(Number.isFinite(mixed.kincaid));
+});
+
 test('familiar word fixture accepts plain inflections and rejects outside words', () => {
   assert.equal(PP.isFamiliar('cats'), true);
   assert.equal(PP.isFamiliar('running'), true);

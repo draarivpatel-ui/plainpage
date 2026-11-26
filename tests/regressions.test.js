@@ -148,6 +148,16 @@ test('skip link target can receive keyboard focus', () => {
   assert.match(html, /<main id="studio"[^>]*tabindex="-1"/);
 });
 
+test('print media cleanup hides editing chrome and preserves the active report', () => {
+  const fs = require('node:fs');
+  const css = fs.readFileSync(__dirname + '/../css/style.css', 'utf8');
+  const printBlock = css.match(/@media print \{([\s\S]*?)\n\}/);
+  assert.ok(printBlock, 'missing @media print block');
+  assert.match(printBlock[1], /\.stage,[\s\S]*\.tabs-wrap,[\s\S]*display:\s*none !important/);
+  assert.match(printBlock[1], /\.panel\[hidden\]\s*\{\s*display:\s*none !important/);
+  assert.match(printBlock[1], /\.lab-table-wrap\s*\{\s*overflow-x:\s*visible/);
+});
+
 test('canonicalJson cannot emit invalid JSON for undefined or non finite values', () => {
   const lab = require('../js/lab.js');
   assert.equal(lab.canonicalJson({ a: undefined, b: 1 }), '{"b":1}');

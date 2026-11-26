@@ -105,8 +105,12 @@
   };
 
   function syllables(rawWord) {
-    const word = String(rawWord || '').toLowerCase().replace(/[^a-z]/g, '');
-    if (!word) return 0;
+    const raw = String(rawWord || '').toLowerCase();
+    const word = raw.replace(/[^a-z]/g, '');
+    // A numeral is still a pronounced token in the word count. Give it a
+    // conservative one-syllable floor rather than letting it score as a
+    // zero-syllable word and inflate every ease formula.
+    if (!word) return /\d/.test(raw) ? 1 : 0;
     if (Object.prototype.hasOwnProperty.call(SYLLABLE_EXCEPTIONS, word)) {
       return SYLLABLE_EXCEPTIONS[word];
     }
