@@ -294,7 +294,7 @@
       });
       rect.setAttribute('aria-label', 'Sentence ' + (p.index + 1) + ', grade ' + (p.fk === null ? 'none' : p.fk) + ', ' + p.words + ' words');
       var title = svgEl('title');
-      title.textContent = p.text.length > 140 ? p.text.slice(0, 137) + '...' : p.text;
+      title.textContent = Array.from(p.text).length > 140 ? Array.from(p.text).slice(0, 137).join('') + '...' : p.text;
       rect.appendChild(title);
       (function (prof) {
         rect.addEventListener('focus', function () { stripReadout(prof); });
@@ -312,7 +312,7 @@
     var bits = 'Sentence ' + (p.index + 1) + ', grade ' + (p.fk === null ? 'none' : p.fk) + ', ' +
       p.words + ' words, ' + p.syllables + ' syllables, ' + p.polysyllables +
       ' polysyllables, ' + p.jargon + ' jargon hits' + (p.passive ? ', passive voice' : '') + '. ';
-    var text = p.text.length > 160 ? p.text.slice(0, 157) + '...' : p.text;
+    var text = Array.from(p.text).length > 160 ? Array.from(p.text).slice(0, 157).join('') + '...' : p.text;
     els.stripReadout.textContent = bits + text;
   }
 
@@ -334,7 +334,7 @@
       head.appendChild(el('span', 'lever-idx', 'Sentence ' + (lv.index + 1)));
       head.appendChild(el('span', 'lever-drop', lv.changed ? 'drops the document ' + lv.estDrop + ' grades' : 'the bench changes nothing here'));
       li.appendChild(head);
-      var txt = lv.profile.text.length > 220 ? lv.profile.text.slice(0, 217) + '...' : lv.profile.text;
+      var txt = Array.from(lv.profile.text).length > 220 ? Array.from(lv.profile.text).slice(0, 217).join('') + '...' : lv.profile.text;
       li.appendChild(el('p', 'lever-text', txt));
       li.appendChild(el('p', 'lever-meta',
         lv.profile.words + ' words, local grade ' + (lv.profile.fk === null ? 'none' : lv.profile.fk) +

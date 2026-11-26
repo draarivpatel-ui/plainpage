@@ -503,9 +503,11 @@
   // character is =, +, -, @, or a tab gets a leading apostrophe so Excel,
   // Sheets and friends keep it as text. Every cell is quoted.
   function csvCell(value) {
+    const numeric = typeof value === 'number' && Number.isFinite(value);
     let s = value === null || value === undefined ? '' : String(value);
+    const formula = /^[\s\p{Cf}\p{Cc}]*[=+\-@\t\r]/u.test(s);
     s = s.replace(/[\r\n]+/g, ' ');
-    if (/^\s*[=+\-@\t]/.test(s)) { s = "'" + s; }
+    if (!numeric && formula) { s = "'" + s; }
     return '"' + s.replace(/"/g, '""') + '"';
   }
 

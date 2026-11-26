@@ -235,7 +235,7 @@
       }
       if (hit.example) {
         let exampleText = hit.example;
-        if (exampleText.length > 220) exampleText = exampleText.slice(0, 217) + '...';
+        if (Array.from(exampleText).length > 220) exampleText = Array.from(exampleText).slice(0, 217).join('') + '...';
         li.appendChild(el('p', 'jargon-example', exampleText));
       }
       els.jargonHits.appendChild(li);

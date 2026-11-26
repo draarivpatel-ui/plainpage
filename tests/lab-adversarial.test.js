@@ -377,3 +377,23 @@ test('edge: sha256 of a 2MB string completes', () => {
   const digest = SHA.sha256Hex('ab'.repeat(1048576));
   assert.equal(digest, refSha('ab'.repeat(1048576)));
 });
+
+
+test('batch4 csv guard covers invisible unicode prefixes and numeric negatives', () => {
+  for (const input of ['\u200b=cmd', '\ufeff=cmd', '\u00a0=cmd', '\u2060@cmd', ' \u200b\t=cmd']) {
+    const out = LAB.csvCell(input);
+    assert.ok((out.charAt(0) === '"' && out.charAt(1) === "'") || out.startsWith("'"), input + ' -> ' + out);
+  }
+  assert.ok(!LAB.csvCell(-12.5).includes("'"));
+});
+
+test('batch4 display truncations count code points instead of UTF-16 units', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const labUi = fs.readFileSync(path.join(__dirname, '..', 'js', 'lab-ui.js'), 'utf8');
+  const app = fs.readFileSync(path.join(__dirname, '..', 'js', 'app.js'), 'utf8');
+  assert.equal(/(?:p\.text|lv\.profile\.text)\.slice\(0, (?:137|157|217)\)/.test(labUi), false);
+  assert.equal(/exampleText\.slice\(0, 217\)/.test(app), false);
+  assert.ok(labUi.includes('Array.from(p.text).slice(0, 137)'));
+  assert.ok(labUi.includes('Array.from(lv.profile.text).slice(0, 217)'));
+});
