@@ -30,7 +30,7 @@ The published anchor used in the tests is the widely reproduced worked example "
 
 ## Tests
 
-Run them with `npm test` or `node --test tests/`. Node 18 or newer, no install step.
+Run them with `npm test` or `node --test`. Node 18 or newer, no install step.
 
 - 405 tests, all passing.
 - Over 500 assert statements across the suite, covering each formula against published worked examples, the regressions file for abbreviation splitting, Unicode tokens, term boundaries and the passive detector, the bookmarklet parity group, and the lab files described below.
