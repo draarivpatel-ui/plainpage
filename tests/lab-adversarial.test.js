@@ -397,3 +397,38 @@ test('batch4 display truncations count code points instead of UTF-16 units', () 
   assert.ok(labUi.includes('Array.from(p.text).slice(0, 137)'));
   assert.ok(labUi.includes('Array.from(lv.profile.text).slice(0, 217)'));
 });
+
+test('canonicalJson stays linear and rejects deep or cyclic structures honestly', () => {
+  let nested = 0;
+  for (let i = 0; i < 40; i++) nested = { a: nested };
+  const t0 = Date.now();
+  assert.equal(typeof LAB.canonicalJson(nested), 'string');
+  assert.ok(Date.now() - t0 < 250, 'canonicalization was not linear');
+  let tooDeep = 0;
+  for (let i = 0; i < 203; i++) tooDeep = { a: tooDeep };
+  assert.throws(() => LAB.canonicalJson(tooDeep), /depth limit|cyclic/i);
+  const cyclic = {};
+  cyclic.self = cyclic;
+  assert.throws(() => LAB.canonicalJson(cyclic), /cyclic/i);
+});
+
+test('verify: structurally malformed but digest-valid JSON fails closed without throwing', () => {
+  const malformed = [
+    { format: 'plainpage-audit-v1', documents: [] },
+    { format: 'plainpage-audit-v1', band: { id: '6-7' }, toggles: {}, documents: [null] },
+    { format: 'plainpage-audit-v1', band: { id: '6-7' }, toggles: {}, documents: [{ id: 'notice' }] }
+  ];
+  malformed.forEach(function (brief) {
+    const doc = { format: LAB.BRIEF_FORMAT_JSON, digest: LAB.digestBrief(brief), brief: brief };
+    assert.doesNotThrow(() => LAB.verifyExport(JSON.stringify(doc)));
+    assert.equal(LAB.verifyExport(JSON.stringify(doc)).ok, false);
+  });
+});
+
+test('codec: encoder never emits a bookmark its own decoder rejects', () => {
+  ['😀'.repeat(750), 'é'.repeat(1500), 'a'.repeat(1500)].forEach(function (text) {
+    const encoded = LAB.encodeBookmark({ d: 5, b: 1, s: 1, w: 1, t: 0, text: text });
+    assert.ok(encoded.length <= 6000);
+    assert.notEqual(LAB.decodeBookmark(encoded), null);
+  });
+});

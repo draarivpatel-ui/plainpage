@@ -20,3 +20,11 @@ test("PlainPage bookmarklet counts syllables and flags jargon terms accurately",
   assert.ok(terms.includes("methodology"));
   assert.ok(terms.includes("facilitate"));
 });
+
+test("PlainPage bookmarklet switches SMOG to classic thirty sentence sampling", () => {
+  const text = Array.from({ length: 30 }, () => "Education matters.").join(" ");
+  const engine = require("../js/engine.js");
+  const report = analyzeSelection(text);
+  assert.equal(report.sentences, 30);
+  assert.equal(report.smogGrade, Number(engine.report(text).smog.toFixed(1)));
+});

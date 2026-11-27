@@ -105,7 +105,8 @@
       };
     }
 
-    var sentences = Math.max(1, splitSentences(text).length);
+    var sentenceList = splitSentences(text);
+    var sentences = Math.max(1, sentenceList.length);
 
     var wordTokens = wordTokensOf(text).map(function (w) { return w.toLowerCase(); });
     if (!wordTokens.length) {
@@ -144,7 +145,24 @@
     var fleschEase = Number((206.835 - 1.015 * wps - 84.6 * spw).toFixed(1));
     var kincaidGrade = Number((0.39 * wps + 11.8 * spw - 15.59).toFixed(1));
     var gunningFog = Number((0.4 * (wps + 100 * (complexWords / words))).toFixed(1));
-    var smogGrade = Number((1.043 * Math.sqrt(complexWords * (30 / sentences)) + 3.1291).toFixed(1));
+    var smogGrade;
+    if (sentenceList.length >= 30) {
+      var polySample = 0;
+      var n = sentenceList.length;
+      var mid = Math.floor((n - 10) / 2);
+      for (var si = 0; si < 10; si += 1) {
+        var sampleIndexes = [si, mid + si, n - 10 + si];
+        for (var sj = 0; sj < sampleIndexes.length; sj += 1) {
+          var sampleWords = wordTokensOf(sentenceList[sampleIndexes[sj]]);
+          for (var sk = 0; sk < sampleWords.length; sk += 1) {
+            if (countSyllables(sampleWords[sk]) >= 3) polySample += 1;
+          }
+        }
+      }
+      smogGrade = Number((3 + Math.sqrt(polySample)).toFixed(1));
+    } else {
+      smogGrade = Number((1.043 * Math.sqrt(complexWords * (30 / sentences)) + 3.1291).toFixed(1));
+    }
 
     var jargonHits = Object.keys(jargonCounts).map(function (term) {
       return {

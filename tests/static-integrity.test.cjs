@@ -115,3 +115,12 @@ test('static markup, aria references, assets, print rules, focus rules, and offl
   assert.match(cssText, /@media\s+print\b/i, 'missing print stylesheet');
   assert.match(cssText, /:focus-visible\b/, 'missing keyboard focus-visible rule');
 });
+
+test('index.html carries a restrictive content security policy', () => {
+  const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const match = html.match(/http-equiv="Content-Security-Policy"\s+content="([^"]+)"/i);
+  assert.ok(match, 'CSP meta tag missing');
+  for (const directive of ["default-src 'self'", "script-src 'self'", "connect-src 'none'", "object-src 'none'", "base-uri 'none'", "form-action 'none'"]) {
+    assert.ok(match[1].includes(directive), 'missing ' + directive);
+  }
+});

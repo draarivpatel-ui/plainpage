@@ -141,3 +141,8 @@ test('jargon density is measured against the built-in term list', () => {
   assert.ok(/Jargon words: 0/.test(clean.report));
   assert.equal(density(clean.report), 0);
 });
+
+test('a trailing sentence without terminal punctuation is counted', () => {
+  const r = run('One sentence here. Another sentence follows');
+  assert.ok(r.report.startsWith('Words: 6 | Sentences: 2'), r.report);
+});

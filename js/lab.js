@@ -379,7 +379,8 @@
     const st = normalizeState(state);
     let hash = BOOKMARK_PREFIX + 'v1.d' + st.d + '.b' + st.b + '.s' + st.s + '.w' + st.w + '.t' + st.t;
     if (st.d === LIVE_INDEX && st.text && st.text.length <= TEXT_ENCODE_LIMIT) {
-      hash += '.x' + encodeURIComponent(st.text);
+      const withText = hash + '.x' + encodeURIComponent(st.text);
+      if (withText.length <= HASH_LENGTH_LIMIT) hash = withText;
     }
     return hash;
   }
@@ -419,24 +420,38 @@
 
   // Deterministic canonical JSON: object keys sorted recursively, arrays
   // kept in order, no whitespace. The digest is computed over this.
+  const CANONICAL_DEPTH_LIMIT = 200;
+
   function canonicalJson(value) {
-    if (typeof value === 'number' && !isFinite(value)) {
-      throw new TypeError('non finite number cannot be canonicalized');
+    function write(v, stack, depth) {
+      if (typeof v === 'number' && !isFinite(v)) {
+        throw new TypeError('non finite number cannot be canonicalized');
+      }
+      if (v === undefined || typeof v === 'function' || typeof v === 'symbol') return undefined;
+      if (v === null || typeof v !== 'object') {
+        return JSON.stringify(v);
+      }
+      if (depth > CANONICAL_DEPTH_LIMIT) {
+        throw new TypeError('nested value exceeds the canonical depth limit');
+      }
+      if (stack.indexOf(v) !== -1) {
+        throw new TypeError('cyclic value cannot be canonicalized');
+      }
+      const next = stack.concat([v]);
+      if (Array.isArray(v)) {
+        return '[' + v.map(function (item) {
+          const out = write(item, next, depth + 1);
+          return out === undefined ? 'null' : out;
+        }).join(',') + ']';
+      }
+      const parts = [];
+      Object.keys(v).sort().forEach(function (k) {
+        const out = write(v[k], next, depth + 1);
+        if (out !== undefined) parts.push(JSON.stringify(k) + ':' + out);
+      });
+      return '{' + parts.join(',') + '}';
     }
-    if (value === undefined || typeof value === 'function' || typeof value === 'symbol') return undefined;
-    if (value === null || typeof value !== 'object') {
-      return JSON.stringify(value);
-    }
-    if (Array.isArray(value)) {
-      return '[' + value.map(function (v) {
-        const out = canonicalJson(v);
-        return out === undefined ? 'null' : out;
-      }).join(',') + ']';
-    }
-    const keys = Object.keys(value).filter(function (k) { return canonicalJson(value[k]) !== undefined; }).sort();
-    return '{' + keys.map(function (k) {
-      return JSON.stringify(k) + ':' + canonicalJson(value[k]);
-    }).join(',') + '}';
+    return write(value, [], 0);
   }
 
   function briefRow(row) {
@@ -621,9 +636,27 @@
    * and compare. Catches a brief that is internally consistent but wrong,
    * the case a digest alone cannot see.
    */
+  function validBriefShape(brief) {
+    if (!brief.band || typeof brief.band !== 'object' || typeof brief.band.id !== 'string') return false;
+    if (!brief.toggles || typeof brief.toggles !== 'object') return false;
+    if (!Array.isArray(brief.documents) || brief.documents.length !== DOCS.length + 1) return false;
+    const ids = new Set();
+    for (let i = 0; i < brief.documents.length; i++) {
+      const d = brief.documents[i];
+      if (!d || typeof d !== 'object' || typeof d.id !== 'string' || ids.has(d.id)) return false;
+      ids.add(d.id);
+      if (!d.grades || typeof d.grades !== 'object' || !d.grades.before || !d.grades.after) return false;
+      if (!d.jargon || !d.passives || !d.p90 || !d.verdicts) return false;
+    }
+    return ids.has('live') && DOCS.every(function (doc) { return ids.has(doc.id); });
+  }
+
   function replayBrief(brief) {
     if (!brief || brief.format !== 'plainpage-audit-v1' || !Array.isArray(brief.documents)) {
       return { ok: false, detail: 'brief is not a plainpage-audit-v1 payload' };
+    }
+    if (!validBriefShape(brief)) {
+      return { ok: false, detail: 'brief schema is malformed or incomplete' };
     }
     const band = E.gradeBands.filter(function (b) { return b.id === brief.band.id; })[0];
     if (!band) return { ok: false, detail: 'unknown band ' + brief.band.id };
@@ -677,7 +710,12 @@
     let parsed = null;
     try { parsed = JSON.parse(text); } catch (e) { parsed = null; }
     if (parsed && parsed.format === BRIEF_FORMAT_JSON && parsed.brief && typeof parsed.digest === 'string') {
-      const recomputed = digestBrief(parsed.brief);
+      let recomputed;
+      try {
+        recomputed = digestBrief(parsed.brief);
+      } catch (err) {
+        return { ok: false, mode: 'json', detail: 'brief cannot be canonicalized safely' };
+      }
       if (recomputed !== parsed.digest.toLowerCase()) {
         return { ok: false, mode: 'json', detail: 'digest mismatch: the brief was edited after export' };
       }

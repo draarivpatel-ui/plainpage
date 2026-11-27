@@ -1,6 +1,6 @@
 # PlainPage Notes
 
-PlainPage is a plain language studio for educators and community groups. Paste any text and get a readability report from five published formulas with the arithmetic shown, a jargon radar over an editable term list, a deterministic rewrite bench with a before and after diff, an audience dial that rejudges every score against a chosen grade band, and a calibration lab that benchmarks the text against five real public documents with a tamper checked audit export. Everything runs client side in one static page, with no network and no dependencies.
+PlainPage is a plain language studio for educators and community groups. Paste any text and get a readability report from five published formulas with the arithmetic shown, a jargon radar over an editable term list, a deterministic rewrite bench with a before and after diff, an audience dial that rejudges every score against a chosen grade band, and a calibration lab that benchmarks the text against five deterministic public interest documents with a tamper checked audit export. Everything runs client side in one static page, with no network and no dependencies.
 
 ## What Was Built
 
@@ -14,7 +14,7 @@ PlainPage is a plain language studio for educators and community groups. Paste a
 - `tests/readability.test.js`, `tests/tools.test.js`, `tests/regressions.test.js`, `tests/lab.test.js`, `tests/lab-adversarial.test.js`, `tests/bookmarklet.test.js`, and `tests/shrink.test.js`, the suite described below.
 - `css/style.css`, the design system. Warm paper canvas, ink text, one copper accent, oversized serif numerals for scores, monospace arithmetic lines, a ruled paper textarea, and a double rule masthead in the humane editorial voice.
 
-The five panels work as one loop. The Readability Report explains the text. The Jargon Radar names the vocabulary suspects and lets you edit the list. The Rewrite Bench changes what can be changed safely and shows the diff with rescored numbers. The Audience Dial turns all of it into a verdict for the reader you named. The Calibration Lab puts the verdict in context: how the text stands against five real public documents, which sentences carry the grade, and an audited export a reviewer can verify.
+The five panels work as one loop. The Readability Report explains the text. The Jargon Radar names the vocabulary suspects and lets you edit the list. The Rewrite Bench changes what can be changed safely and shows the diff with rescored numbers. The Audience Dial turns all of it into a verdict for the reader you named. The Calibration Lab puts the verdict in context: how the text stands against five deterministic public interest documents, which sentences carry the grade, and an audited export a reviewer can verify.
 
 Two samples ship in the page so it opens with real material. The District Notice scores Reading Ease 12.8 and grade 14.8. The Plain Letter scores Reading Ease 97.8 and grade 2.4. Loading both is the fastest way to feel what the tool measures.
 
@@ -32,7 +32,7 @@ The published anchor used in the tests is the widely reproduced worked example "
 
 Run them with `npm test` or `node --test tests/`. Node 18 or newer, no install step.
 
-- 405 tests, all passing.
+- 414 tests, all passing.
 - Over 500 assert statements across the suite, covering each formula against published worked examples, the regressions file for abbreviation splitting, Unicode tokens, term boundaries and the passive detector, the bookmarklet parity group, and the lab files described below.
 - The suite uses no network, no timers beyond the run itself, and touches nothing outside `tests/` and `js/`.
 
@@ -68,9 +68,9 @@ Copy the folder to a GitHub repository and enable GitHub Pages from the root, or
 1. Real formulas, visible arithmetic. Every score comes from the published Flesch, Flesch-Kincaid, Gunning Fog, SMOG, and Dale-Chall formulas, with the numbers plugged in printed under each result, so educators can check the math instead of trusting a black box.
 2. A rewrite bench that respects the author. Deterministic transforms only, splitting long sentences at fair conjunctions, swapping a conservative 44 entry dictionary, and flagging passive voice with hints instead of silently rewriting meaning, with a word level diff and rescored numbers so the change is always visible.
 3. Offline by design. One static page, zero dependencies, zero network calls, nothing leaves the browser, and a jargon list that each community edits and owns, saved in their own browser.
-4. Tested like a library, not a demo. 405 tests and over 500 assertions in node:test cover each formula against published worked examples, the syllable counter, jargon detection, every rewrite transform, the lab comparator and exports, and a headless Chromium audit that clicks through the real page.
+4. Tested like a library, not a demo. 414 tests and over 500 assertions in node:test cover each formula against published worked examples, the syllable counter, jargon detection, every rewrite transform, the lab comparator and exports, and a headless Chromium audit that clicks through the real page.
 5. The audience dial turns numbers into decisions. Pick the band you write for, grades 4 and 5 through college, and every formula converts to a grade with a pass or needs work verdict, ending the ritual of reading a score nobody knows how to act on.
-6. A calibration lab with an audited export. Benchmark the live text against five real public documents across all five formulas, see which sentences carry the grade, and export a JSON, CSV, or Markdown brief stamped with one SHA-256 digest that a reviewer can re-verify in the page.
+6. A calibration lab with an audited export. Benchmark the live text against five deterministic public interest documents across all five formulas, see which sentences carry the grade, and export a JSON, CSV, or Markdown brief stamped with one SHA-256 digest that a reviewer can re-verify in the page.
 
 ## Author
 
@@ -93,7 +93,7 @@ A compact companion for the Hack Club SHRINK program (`https://shrink.hackclub.c
 
 - `shrink.html`, the whole app on one line. Paste any text into the textarea and get a live report: word, sentence and syllable counts, Flesch Reading Ease with a plain verdict, Flesch-Kincaid Grade Level, and jargon density measured against a built-in list of 26 heavy terms. It recomputes on every keystroke through the oninput handler. Runs fully offline with no dependencies and no network.
 - `scripts/build-shrink-uri.js`, the builder. It percent-encodes only the bytes a URL parser must treat as special, compares that against a base64 alternative, and writes the shortest valid `data:text/html;charset=utf-8,...` URI. Regenerate with `node scripts/build-shrink-uri.js`.
-- `shrink-data-uri.txt`, the submission payload. One line, no trailing newline, 2069 bytes, strictly under the 3000 byte cap. It decodes back to `shrink.html` byte for byte.
+- `shrink-data-uri.txt`, the submission payload. One line, no trailing newline, 2470 bytes, strictly under the 3000 byte cap. It decodes back to `shrink.html` byte for byte.
 - `tests/shrink.test.js`, the verification. It checks the size cap, the exact decode round trip, the single-line ASCII source, and then runs the page script inside a DOM stub to confirm the formulas, the counts, the jargon density, and the live recompute. The shrink group contributes 7 tests inside the full `npm test` run, all passing.
 
 Copy the entire contents of `shrink-data-uri.txt` into the SHRINK submission field or address bar. No em dashes, no en dashes, no emoji, and no banned channel references appear in any of the four deliverables.

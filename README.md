@@ -1,6 +1,6 @@
 # PlainPage
 
-A plain language studio for educators and community groups. Paste any text and get a readability report from five published formulas with the arithmetic shown, a jargon radar over an editable term list, a deterministic rewrite bench with a word level diff, an audience dial that rejudges every score against a chosen grade band, and a calibration lab that benchmarks the text against five real public documents with a tamper checked audit export.
+A plain language studio for educators and community groups. Paste any text and get a readability report from five published formulas with the arithmetic shown, a jargon radar over an editable term list, a deterministic rewrite bench with a word level diff, an audience dial that rejudges every score against a chosen grade band, and a calibration lab that benchmarks the text against five deterministic public interest documents with a tamper checked audit export.
 
 Everything runs client side in one static page. No network, no dependencies, no build step, nothing leaves the browser.
 
@@ -34,7 +34,7 @@ Open `index.html` in any browser. There is nothing to install and nothing to bui
 npm test
 ```
 
-Node 18 or newer, no install step. The 408 test suite checks each formula against published arithmetic, the syllable counter, jargon detection, every rewrite transform, the comparator and per sentence profiler, SHA-256 against the FIPS 180-4 vectors and `node:crypto`, export digest parity across the page fingerprint and all three formats, replay verification, the hostile `#pp=` codec, and an adversarial file covering pasted markup, Unicode, oversized inputs, prototype pollution keys, and spreadsheet formula injection. The interface is also exercised in headless Chromium over the DevTools protocol at desktop and phone sizes: real pointer clicks, arrow key tab order, overflow, console errors, network silence, and bookmark round trips.
+Node 18 or newer, no install step. The 414 test suite checks each formula against published arithmetic, the syllable counter, jargon detection, every rewrite transform, the comparator and per sentence profiler, SHA-256 against the FIPS 180-4 vectors and `node:crypto`, export digest parity across the page fingerprint and all three formats, replay verification, the hostile `#pp=` codec, and an adversarial file covering pasted markup, Unicode, oversized inputs, prototype pollution keys, and spreadsheet formula injection. The interface is also exercised in headless Chromium over the DevTools protocol at desktop and phone sizes: real pointer clicks, arrow key tab order, overflow, console errors, network silence, and bookmark round trips.
 
 ## Honest caveats
 
