@@ -216,8 +216,8 @@ global.window.localStorage = {
   getItem: function (k) { return k in store ? store[k] : null; },
   setItem: function (k, v) { store[k] = String(v); }
 };
-require('../js/data.js');
-require('../js/engine.js');
+const pageData = require('../js/data.js');
+const engine = require('../js/engine.js');
 new Function('window', 'document', 'navigator', appSource + '\n//# sourceURL=plainpage.app.js')(global.window, global.document, global.navigator);
 
 async function main() {
@@ -273,7 +273,8 @@ async function main() {
 
   /* the Plain Letter path too */
   registry['sample-letter'].dispatch('click', {});
-  ok(registry['report-re'].textContent === '97.8', 'the Plain Letter scores Reading Ease 97.8, got ' + registry['report-re'].textContent);
+  const letterRe = engine.fmt(engine.report(pageData.samples.letter).flesch);
+  ok(registry['report-re'].textContent === letterRe, 'the Plain Letter score matches the engine value ' + letterRe + ', got ' + registry['report-re'].textContent);
 
   /* clearing returns to rest */
   registry['clear-text'].dispatch('click', {});

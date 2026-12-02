@@ -160,19 +160,53 @@ async function pressKey(cdp, sessionId, key, code, keyCode) {
     { type: 'keyUp', key, code, windowsVirtualKeyCode: keyCode, nativeVirtualKeyCode: keyCode }, sessionId);
 }
 
+function staticFileFor(requestUrl) {
+  let urlPath;
+  try {
+    urlPath = decodeURIComponent((requestUrl || '/').split('?')[0].split('#')[0]);
+  } catch (err) {
+    return null;
+  }
+  const rel = urlPath === '/' ? 'index.html' : urlPath.replace(/^\/+/, '');
+  const rootReal = fs.realpathSync(REPO);
+  const rootPrefix = rootReal.endsWith(path.sep) ? rootReal : rootReal + path.sep;
+  const candidate = path.resolve(rootReal, rel);
+  if (candidate !== rootReal && !candidate.startsWith(rootPrefix)) return null;
+  try {
+    const real = fs.realpathSync(candidate);
+    if (real !== rootReal && !real.startsWith(rootPrefix)) return null;
+    return real;
+  } catch (err) {
+    return null;
+  }
+}
+
 function serveStatic() {
   return new Promise((resolve) => {
     const server = http.createServer((req, res) => {
-      const urlPath = decodeURIComponent((req.url || '/').split('?')[0].split('#')[0]);
-      const rel = urlPath === '/' ? 'index.html' : urlPath.replace(/^\/+/, '');
-      const file = path.join(REPO, rel);
-      if (!file.startsWith(REPO) || !fs.existsSync(file) || !fs.statSync(file).isFile()) {
+      const file = staticFileFor(req.url);
+      if (!file || !fs.existsSync(file) || !fs.statSync(file).isFile()) {
         res.writeHead(404); res.end('not found'); return;
       }
       res.writeHead(200, { 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream' });
       res.end(fs.readFileSync(file));
     });
     server.listen(0, '127.0.0.1', () => resolve(server));
+  });
+}
+
+function probeStatus(port, requestPath) {
+  return new Promise((resolve) => {
+    let done = false;
+    const finish = (status) => {
+      if (!done) { done = true; resolve(status); }
+    };
+    const req = http.get({ host: '127.0.0.1', port, path: requestPath }, (res) => {
+      res.resume();
+      res.on('end', () => finish(res.statusCode));
+    });
+    req.on('error', () => finish(0));
+    req.setTimeout(3000, () => { req.destroy(); finish(0); });
   });
 }
 
@@ -516,6 +550,10 @@ async function main() {
   const server = await serveStatic();
   const port = server.address().port;
   try {
+    check('static server refuses encoded path traversal',
+      (await probeStatus(port, '/%2e%2e/%2e%2e/etc/passwd')) === 404);
+    check('static server refuses malformed percent encoding',
+      (await probeStatus(port, '/%ZZ')) === 404);
     for (const vp of VIEWPORTS) await auditViewport(server, port, vp);
   } finally {
     await new Promise((r) => server.close(r));
