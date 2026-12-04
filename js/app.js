@@ -62,7 +62,14 @@
     dialOverall: $('dial-overall'),
     sampleNotice: $('sample-notice'),
     sampleLetter: $('sample-letter'),
-    clearText: $('clear-text')
+    clearText: $('clear-text'),
+    judgeDemo: $('run-judge-demo'),
+    judgeProof: $('judge-demo-proof'),
+    judgeStatus: $('judge-demo-status'),
+    judgeEase: $('judge-value-ease'),
+    judgeGrade: $('judge-value-grade'),
+    judgeJargon: $('judge-value-jargon'),
+    judgeVerdict: $('judge-value-verdict')
   };
 
   const TERMS_KEY = 'plainpage.terms.v1';
@@ -365,6 +372,44 @@
     }
   }
 
+  /* ---------- judge demo proof ---------- */
+
+  function scoreText(value) {
+    return value === null || value === undefined ? '--' : PP.fmt(value);
+  }
+
+  function judgeVerdictText(scenario) {
+    const passText = scenario.passAfter + '/' + scenario.passOf + ' pass for ' + scenario.bandLabel;
+    if (scenario.gradeDrop > 0 && scenario.jargonEliminated > 0) {
+      return 'Rewrite helps, grade down ' + PP.fmt(scenario.gradeDrop) + ', jargon down ' + scenario.jargonEliminated + ', ' + passText;
+    }
+    if (scenario.gradeDrop > 0) return 'Grade down ' + PP.fmt(scenario.gradeDrop) + ', ' + passText;
+    if (scenario.jargonEliminated > 0) return 'Jargon down ' + scenario.jargonEliminated + ', ' + passText;
+    return 'No measured rewrite gain, ' + passText;
+  }
+
+  function renderJudgeDemoProof(scenario) {
+    els.judgeProof.dataset.demoState = 'complete';
+    els.judgeStatus.textContent = 'Engine rerun complete for the District Notice. Readability Report and Rewrite Bench now hold the same real before and after text.';
+    els.judgeEase.textContent = scoreText(scenario.easeBefore) + ' to ' + scoreText(scenario.easeAfter);
+    els.judgeGrade.textContent = scoreText(scenario.gradeBefore) + ' to ' + scoreText(scenario.gradeAfter);
+    els.judgeJargon.textContent = scenario.jargonBefore + ' to ' + scenario.jargonAfter + ' hits';
+    els.judgeVerdict.textContent = judgeVerdictText(scenario);
+  }
+
+  function runJudgeDemo() {
+    els.input.value = data.samples.notice;
+    els.optSplit.checked = true;
+    els.optWords.checked = true;
+    if (typeof Event === 'function' && typeof els.input.dispatchEvent === 'function') {
+      els.input.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    recompute();
+    runBench();
+    selectTab(0);
+    renderJudgeDemoProof(PP.readabilityShowcase(els.input.value));
+  }
+
   /* ---------- dial panel ---------- */
 
   function renderDial(rep) {
@@ -421,6 +466,8 @@
   /* ---------- wiring ---------- */
 
   els.input.addEventListener('input', scheduleRecompute);
+
+  els.judgeDemo.addEventListener('click', runJudgeDemo);
 
   els.sampleNotice.addEventListener('click', function () {
     els.input.value = data.samples.notice;

@@ -722,6 +722,48 @@
     return rows;
   }
 
+  /* ---------- deterministic rewrite showcase ---------- */
+
+  function jargonHitTotal(text, terms) {
+    return findJargon(text, terms).reduce(function (sum, hit) { return sum + hit.count; }, 0);
+  }
+
+  function passCount(rep, band) {
+    return dialVerdicts(rep, band).filter(function (row) { return row.verdict === 'Pass'; }).length;
+  }
+
+  function readabilityShowcase(text) {
+    const original = String(text || '');
+    const terms = parseTermList(data.jargonStarter || '');
+    const rewrittenWords = replaceComplexWords(original, data.rewriteDictionary).text;
+    const rewritten = splitLongSentences(rewrittenWords).text;
+    const beforeReport = report(original);
+    const afterReport = report(rewritten);
+    const band = GRADE_BANDS[1];
+    const beforePass = passCount(beforeReport, band);
+    const afterPass = passCount(afterReport, band);
+    const jargonBefore = jargonHitTotal(original, terms);
+    const jargonAfter = jargonHitTotal(rewritten, terms);
+    return {
+      original: original,
+      rewritten: rewritten,
+      words: beforeReport.stats.wordCount,
+      sentences: beforeReport.stats.sentenceCount,
+      easeBefore: beforeReport.flesch,
+      easeAfter: afterReport.flesch,
+      gradeBefore: beforeReport.kincaid,
+      gradeAfter: afterReport.kincaid,
+      gradeDrop: beforeReport.kincaid === null || afterReport.kincaid === null ? 0 : round1(beforeReport.kincaid - afterReport.kincaid),
+      jargonBefore: jargonBefore,
+      jargonAfter: jargonAfter,
+      jargonEliminated: jargonBefore - jargonAfter,
+      passBefore: beforePass,
+      passAfter: afterPass,
+      passOf: dialVerdicts(beforeReport, band).length,
+      bandLabel: band.label
+    };
+  }
+
   /* ---------- exports ---------- */
 
   const engine = {
@@ -752,7 +794,8 @@
     wordDiff: wordDiff,
     tidy: tidy,
     gradeBands: GRADE_BANDS,
-    dialVerdicts: dialVerdicts
+    dialVerdicts: dialVerdicts,
+    readabilityShowcase: readabilityShowcase
   };
 
   if (typeof module !== 'undefined' && module.exports) {

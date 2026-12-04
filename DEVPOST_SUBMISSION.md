@@ -9,6 +9,13 @@ PlainPage is an offline plain-language studio that helps educators and community
 - Live demo: [https://aariv.xyz/plainpage/](https://aariv.xyz/plainpage/)
 - Repository: [https://github.com/draarivpatel-ui/plainpage](https://github.com/draarivpatel-ui/plainpage)
 
+## 30-second judge demo script
+
+1. **0 to 6 seconds:** Open the live demo. Read the problem statement in the masthead and press the 1-click **Run 30s Judge Demo** button.
+2. **6 to 15 seconds:** The aria-live proof card fills with real engine output for the District Notice: Reading Ease before and after the rewrite, Flesch-Kincaid grade before and after, jargon hits eliminated, audience-band passes, and the computed verdict.
+3. **15 to 23 seconds:** Show that the click also loaded the real document into **Start With Your Text**, refreshed the **Readability Report**, and ran the **Rewrite Bench** with its diff rather than displaying hardcoded numbers.
+4. **23 to 30 seconds:** Open **Calibration Lab** and point to **Your Text** beside the five benchmark rows, then mention that exports and verification use the same deterministic engine.
+
 ## 60-second judge demo script
 
 1. **0 to 10 seconds:** Open the live demo. Under **Start With Your Text**, click **Load the District Notice**. Point to the live document count and the **Readability Report** hero score.

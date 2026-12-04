@@ -6,6 +6,7 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const PP = require('../js/engine.js');
+const DATA = require('../js/data.js');
 
 /* ---------- Jargon Radar ---------- */
 
@@ -214,4 +215,20 @@ test('an easy text passes a band above it', () => {
   const easy = PP.report('The cat sat on the bed. The dog ran to the boy.');
   const rows = PP.dialVerdicts(easy, PP.gradeBands[1]);
   assert.equal(rows[1].verdict, 'Pass');
+});
+
+test('readability showcase replays the real rewrite pipeline and engine metrics', () => {
+  const text = DATA.samples.notice;
+  const scenario = PP.readabilityShowcase(text);
+  const expectedRewrite = PP.splitLongSentences(PP.replaceComplexWords(text, DATA.rewriteDictionary).text).text;
+  const before = PP.report(text);
+  const after = PP.report(expectedRewrite);
+  assert.equal(scenario.rewritten, expectedRewrite);
+  assert.equal(scenario.easeBefore, before.flesch);
+  assert.equal(scenario.easeAfter, after.flesch);
+  assert.equal(scenario.gradeBefore, before.kincaid);
+  assert.equal(scenario.gradeAfter, after.kincaid);
+  assert.ok(scenario.gradeDrop > 0);
+  assert.ok(scenario.jargonEliminated > 0);
+  assert.equal(scenario.passOf, 5);
 });

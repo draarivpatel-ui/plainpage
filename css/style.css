@@ -111,6 +111,74 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; font-style: nor
 
 .wordmark-dot { color: var(--copper); }
 
+.judge-hero {
+  border-top: 1px solid var(--line);
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+}
+
+.judge-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.problem-statement {
+  flex: 1 1 26rem;
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.45;
+}
+
+.judge-proof-card {
+  background: var(--paper-sheet);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--copper);
+  border-radius: 4px;
+  padding: var(--space-3) var(--space-4) var(--space-4);
+}
+
+.judge-proof-title {
+  font-size: 1.2rem;
+  margin: 0 0 var(--space-1);
+}
+
+.judge-demo-status {
+  font-family: var(--font-ui);
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+  margin: 0 0 var(--space-3);
+}
+
+.judge-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.judge-metric {
+  border-top: 1px solid var(--line);
+  padding-top: var(--space-2);
+  min-width: 0;
+}
+
+.judge-metric dt {
+  font-family: var(--font-ui);
+  font-size: 0.76rem;
+  color: var(--ink-soft);
+}
+
+.judge-metric dd {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  margin: var(--space-1) 0 0;
+  overflow-wrap: anywhere;
+}
+
 /* ---------- studio frame ---------- */
 
 .studio {
@@ -812,6 +880,8 @@ textarea:focus-visible {
   body { font-size: 1rem; }
   .masthead, .colophon { padding-left: var(--space-4); padding-right: var(--space-4); }
   .studio { padding-left: var(--space-4); padding-right: var(--space-4); }
+  .judge-copy { align-items: flex-start; flex-direction: column; }
+  .judge-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tab { padding: var(--space-2) var(--space-3); font-size: 0.98rem; }
   .dial-row { align-items: flex-start; }
   .dial-grade { min-width: 2.6rem; }

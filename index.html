@@ -24,6 +24,22 @@
   <header class="masthead">
     <div class="masthead-inner">
       <h1 class="wordmark">PlainPage<span class="wordmark-dot">.</span></h1>
+      <section class="judge-hero" aria-labelledby="judge-proof-title">
+        <div class="judge-copy">
+          <p class="problem-statement" id="judge-problem-statement">Families lose access to school, clinic and transit information when public writing is too dense, so PlainPage computes five readability grades, jargon hits and rewrite gains entirely offline.</p>
+          <button type="button" class="btn btn-strong" id="run-judge-demo" aria-describedby="judge-problem-statement">Run 30s Judge Demo</button>
+        </div>
+        <div class="judge-proof-card" id="judge-demo-proof" aria-live="polite">
+          <h2 class="judge-proof-title" id="judge-proof-title">Live proof card</h2>
+          <p class="judge-demo-status" id="judge-demo-status">Ready to score the District Notice and rerun the rewrite engine.</p>
+          <dl class="judge-metrics">
+            <div class="judge-metric"><dt>Reading ease</dt><dd id="judge-value-ease">Pending</dd></div>
+            <div class="judge-metric"><dt>Grade level</dt><dd id="judge-value-grade">Pending</dd></div>
+            <div class="judge-metric"><dt>Jargon hits</dt><dd id="judge-value-jargon">Pending</dd></div>
+            <div class="judge-metric"><dt>Verdict</dt><dd id="judge-value-verdict">Awaiting engine run</dd></div>
+          </dl>
+        </div>
+      </section>
     </div>
   </header>
 

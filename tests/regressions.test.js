@@ -148,6 +148,16 @@ test('skip link target can receive keyboard focus', () => {
   assert.match(html, /<main id="studio"[^>]*tabindex="-1"/);
 });
 
+test('judge demo markup is explicit, live and above the studio', () => {
+  const fs = require('node:fs');
+  const html = fs.readFileSync(__dirname + '/../index.html', 'utf8');
+  assert.ok(html.indexOf('id="run-judge-demo"') < html.indexOf('<main id="studio"'));
+  assert.match(html, /<button type="button"[^>]*id="run-judge-demo"/);
+  assert.match(html, /Run 30s Judge Demo/);
+  assert.match(html, /id="judge-demo-proof" aria-live="polite"/);
+  assert.match(html, /Families lose access to school, clinic and transit information/);
+});
+
 test('print media cleanup hides editing chrome and preserves the active report', () => {
   const fs = require('node:fs');
   const css = fs.readFileSync(__dirname + '/../css/style.css', 'utf8');
