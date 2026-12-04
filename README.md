@@ -1,5 +1,9 @@
 # PlainPage
 
+**Live demo:** [https://aariv.xyz/plainpage/](https://aariv.xyz/plainpage/)
+
+**Devpost submission guide:** [DEVPOST_SUBMISSION.md](DEVPOST_SUBMISSION.md)
+
 A plain language studio for educators and community groups. Paste any text and get a readability report from five published formulas with the arithmetic shown, a jargon radar over an editable term list, a deterministic rewrite bench with a word level diff, an audience dial that rejudges every score against a chosen grade band, and a calibration lab that benchmarks the text against five deterministic public interest documents with a tamper checked audit export.
 
 Everything runs client side in one static page. No network, no dependencies, no build step, nothing leaves the browser.
@@ -24,11 +28,11 @@ Everything runs client side in one static page. No network, no dependencies, no 
 
 The test anchor is the widely reproduced worked example "The Australian platypus is seemingly a hybrid mammal.": Reading Ease 18.9, Kincaid grade 12.6. Expected numbers in the suite are derived by hand, not copied from the code.
 
-## Run it
+## Quick start
 
 Open `index.html` in any browser. There is nothing to install and nothing to build. Deploy by copying the folder to any static host or enabling GitHub Pages from the repository root.
 
-## Test it
+## Verification
 
 ```sh
 npm test
